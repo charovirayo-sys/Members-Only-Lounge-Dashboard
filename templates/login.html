@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Members-Only Lounge — Login</title>
+</head>
+<body>
+  <h1>Members-Only Lounge Sign In</h1>
+
+  {% if messages %}
+    {% for message in messages %}
+      <p style="color: red;">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <div>
+      <label for="id_username">Username:</label>
+      <input type="text" id="id_username" name="username" required>
+    </div>
+    <br>
+    <div>
+      <label for="id_password">Password:</label>
+      <input type="password" id="id_password" name="password" required>
+    </div>
+    <br>
+    <button type="submit">Log In</button>
+  </form>
+</body>
+</html>
